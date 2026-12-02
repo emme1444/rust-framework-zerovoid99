@@ -415,8 +415,10 @@ Packages that store database tables can ship [migrations](migrations.md) and reg
 ```rust
 use laravel::container::Registrar;
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 fn register(&self, app: &mut Registrar) {
-    app.migrations().add(laravel::db::migrations!("database/migrations"));
+    app.migrations().add(migrations());
 }
 ```
 

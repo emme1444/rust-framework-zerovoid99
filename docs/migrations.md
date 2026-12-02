@@ -283,8 +283,10 @@ Packages can ship their own migrations and register them in their [service provi
 ```rust
 use laravel::container::Registrar;
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 fn register(&self, app: &mut Registrar) {
-    app.migrations().add(laravel::db::migrations!("database/migrations"));
+    app.migrations().add(migrations());
 }
 ```
 

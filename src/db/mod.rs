@@ -123,8 +123,10 @@ pub use laravel_rust_database_macros::migrations;
 /// [`ApplicationBuilder::with_schema`](crate::foundation::ApplicationBuilder::with_schema):
 ///
 /// ```ignore
+/// laravel::db::migrations!(fn migrations = "database/migrations");
+///
 /// laravel::Application::configure()
-///     .with_migrations(laravel::db::migrations!("database/migrations"))
+///     .with_migrations(migrations())
 ///     .with_schema(laravel::db::schema!("database/schema"));
 /// ```
 ///

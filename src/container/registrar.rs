@@ -429,8 +429,10 @@ impl Registrar {
     /// the binary:
     ///
     /// ```ignore
+    /// laravel::db::migrations!(fn migrations = "database/migrations");
+    ///
     /// fn register(&self, app: &mut Registrar) {
-    ///     app.migrations().add(laravel::db::migrations!("database/migrations"));
+    ///     app.migrations().add(migrations());
     /// }
     /// ```
     #[cfg(feature = "database")]
