@@ -2,13 +2,64 @@ use std::path::{Path, PathBuf};
 
 use proc_macro2::{Span, TokenStream};
 use quote::{format_ident, quote};
-use syn::{FnArg, Ident, Item, ItemFn, LitStr};
+use syn::parse::{Parse, ParseStream};
+use syn::{FnArg, Ident, Item, ItemFn, LitStr, Token, Visibility};
 
 use crate::syntax::{is_mut_reference_to, is_reference_to};
 
+/// Either `"directory"`, which expands to an expression, or `fn name = "directory"`, which expands
+/// to items and a function that returns the migrations.
+pub(crate) struct Input {
+    function: Option<(Visibility, Ident)>,
+    directory: LitStr,
+}
+
+impl Parse for Input {
+    fn parse(input: ParseStream) -> syn::Result<Self> {
+        let function = if input.peek(LitStr) {
+            None
+        } else {
+            let visibility = input.parse()?;
+            input.parse::<Token![fn]>()?;
+            let name = input.parse()?;
+            input.parse::<Token![=]>()?;
+            Some((visibility, name))
+        };
+
+        Ok(Self {
+            function,
+            directory: input.parse()?,
+        })
+    }
+}
+
+pub(crate) fn expand(input: Input) -> syn::Result<TokenStream> {
+    let prefix = match &input.function {
+        Some((_, name)) => format!("__{name}_migration"),
+        None => "__migration".to_owned(),
+    };
+    let (modules, migrations) = embed(&input.directory, &prefix)?;
+
+    Ok(match input.function {
+        // rust-analyzer only analyzes the files of modules declared outside a function body...
+        Some((visibility, name)) => quote! {
+            #modules
+
+            #visibility fn #name() -> ::laravel::db::Migrations {
+                #migrations
+            }
+        },
+        None => quote! {{
+            #modules
+            #migrations
+        }},
+    })
+}
+
 /// Include each `.rs` file in the directory as a module, and wrap its `migrate` in a step whose
-/// kind follows the function's parameter.
-pub(crate) fn expand(literal: LitStr) -> syn::Result<TokenStream> {
+/// kind follows the function's parameter. Returns the items and the expression that builds the
+/// migrations from them.
+fn embed(literal: &LitStr, prefix: &str) -> syn::Result<(TokenStream, TokenStream)> {
     let error = |message: String| syn::Error::new(literal.span(), message);
     let manifest = std::env::var("CARGO_MANIFEST_DIR").map_err(|_| error("`CARGO_MANIFEST_DIR` isn't set".into()))?;
     let files = files(&Path::new(&manifest).join(literal.value())).map_err(error)?;
@@ -17,7 +68,7 @@ pub(crate) fn expand(literal: LitStr) -> syn::Result<TokenStream> {
     let mut migrations = Vec::new();
     let mut unparsed = false;
     for (index, (name, path)) in files.iter().enumerate() {
-        let module = format_ident!("__migration_{index}");
+        let module = format_ident!("{prefix}_{index}");
         let path = path
             .to_str()
             .ok_or_else(|| error(format!("`{}` isn't valid UTF-8", path.display())))?;
@@ -43,18 +94,16 @@ pub(crate) fn expand(literal: LitStr) -> syn::Result<TokenStream> {
         migrations.push(quote! { ::laravel::db::__Migration::__new(#name, #step) });
     }
 
+    let modules = quote! { #(#modules)* };
     if unparsed {
-        return Ok(quote! {{
-            #(#modules)*
-            ::laravel::db::Migrations::default()
-        }});
+        return Ok((modules, quote! { ::laravel::db::Migrations::default() }));
     }
 
     let build = build();
-    Ok(quote! {{
-        #(#modules)*
-        ::laravel::db::Migrations::__new(#build, ::core::cfg!(test), ::std::vec![#(#migrations),*])
-    }})
+    let migrations =
+        quote! { ::laravel::db::Migrations::__new(#build, ::core::cfg!(test), ::std::vec![#(#migrations),*]) };
+
+    Ok((modules, migrations))
 }
 
 /// A number that's new each time the crate compiles, because rustc expands the macro on every

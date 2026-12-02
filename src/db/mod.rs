@@ -96,6 +96,17 @@ pub use laravel_database::model::Embed;
 /// laravel::cache::tables!();
 /// ```
 ///
+/// Called at module level as `migrations!(fn name = "directory")`, the macro defines a function
+/// `name` that returns the [`Migrations`] instead. Prefer this form: rust-analyzer doesn't analyze
+/// modules declared inside a function body, so it can't help with the migration files when the
+/// macro is an expression.
+///
+/// ```ignore
+/// laravel::db::migrations!(fn migrations = "database/migrations");
+///
+/// Application::configure().with_migrations(migrations())
+/// ```
+///
 /// Editing a migration rebuilds the crate. Adding or removing one doesn't, because Cargo can't
 /// watch a directory for a macro. Have the crate's `build.rs` print
 /// `cargo::rerun-if-changed=database/migrations`, as the

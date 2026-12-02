@@ -248,14 +248,18 @@ New applications register their `database/migrations` directory in `src/app.rs`,
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
-        .with_migrations(laravel::db::migrations!("database/migrations"))
+        .with_migrations(migrations())
         // ...
 }
 ```
 
 The `migrations!` macro reads that directory at compile time and embeds every `.rs` file directly inside it. Subdirectories are not scanned, so keep all migration files directly inside `database/migrations`.
+
+Called at module level as above, the macro defines a `migrations` function that returns them. You may also call it as an expression, such as `.with_migrations(laravel::db::migrations!("database/migrations"))`, but rust-analyzer doesn't analyze migration files embedded that way, so your editor can't offer completion or diagnostics inside them.
 
 <a name="rebuilding-after-adding-a-migration"></a>
 ### Rebuilding after adding a migration
@@ -312,9 +316,11 @@ New applications embed `database/schema` into the compiled binary alongside your
 
 ```rust
 // src/app.rs
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
-        .with_migrations(laravel::db::migrations!("database/migrations"))
+        .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
         // ...
 }
