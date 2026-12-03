@@ -719,7 +719,7 @@ dependencies = [
  "matchit",
  "memchr",
  "mime",
- "multer",
+ "multer 3.1.0",
  "percent-encoding",
  "pin-project-lite",
  "serde_core",
@@ -2423,7 +2423,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -2509,7 +2509,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-cache"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "async-trait",
  "axum",
@@ -2537,7 +2537,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-client"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "async-trait",
  "axum",
@@ -2570,7 +2570,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-console"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "async-trait",
  "axum",
@@ -2601,7 +2601,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-core"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -2656,7 +2656,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-database"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -2697,7 +2697,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-database-macros"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -2707,7 +2707,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-events"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2737,7 +2737,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-feature"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2765,7 +2765,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-http"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -2806,7 +2806,7 @@ dependencies = [
  "matchit",
  "mime_guess",
  "minijinja",
- "multer",
+ "multer 4.0.0-rc.1",
  "num-bigint 0.5.1",
  "percent-encoding",
  "redis",
@@ -2833,7 +2833,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-http-macros"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -2843,7 +2843,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-macro-support"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -2853,7 +2853,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-macros"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -2863,7 +2863,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-model-macros"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "laravel-rust-macro-support",
  "pluralizer",
@@ -2874,7 +2874,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-notifications"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2910,7 +2910,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-queue"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "async-trait",
  "aws-config",
@@ -2949,7 +2949,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-queue-macros"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
@@ -2959,7 +2959,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-redis"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "futures-util",
  "inventory",
@@ -2974,7 +2974,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-reverb"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "axum",
  "futures-util",
@@ -2998,7 +2998,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-schedule"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "async-trait",
  "axum",
@@ -3033,7 +3033,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-search"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "futures-util",
  "hex",
@@ -3057,7 +3057,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-validation-macros"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "jiff 1.0.0",
  "laravel-rust-macro-support",
@@ -3069,7 +3069,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-workflow"
-version = "0.1.3"
+version = "0.1.6"
 dependencies = [
  "async-trait",
  "axum",
@@ -3290,6 +3290,23 @@ name = "multer"
 version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "83e87776546dc87511aa5ee218730c92b666d7264ab6ed41f9d215af9cd5224b"
+dependencies = [
+ "bytes",
+ "encoding_rs",
+ "futures-util",
+ "http",
+ "httparse",
+ "memchr",
+ "mime",
+ "spin 0.9.9",
+ "version_check",
+]
+
+[[package]]
+name = "multer"
+version = "4.0.0-rc.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "070cf84b7d8269407e0a30cc0b283cbc4c1f1ff9b151689640b75bb983ebaaaa"
 dependencies = [
  "bytes",
  "encoding_rs",
